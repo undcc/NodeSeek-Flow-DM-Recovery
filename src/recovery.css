@@ -1,0 +1,740 @@
+.nsfr-root,
+.nsfr-toolbar,
+.nsfr-toggle {
+  --ns-surface: var(--flow-surface, #fff);
+  --ns-soft: var(--flow-soft, #f1f5f9);
+  --ns-tint: #f8fafc;
+  --ns-line: var(--flow-line, #e2e8f0);
+  --ns-divider: color-mix(in srgb, var(--ns-line) 55%, var(--ns-surface));
+  --ns-muted: var(--flow-muted, #64748b);
+  --ns-secondary: var(--flow-secondary, #475569);
+  --ns-text: var(--flow-text, #1e293b);
+  --ns-g: #245e52;
+  --ns-g-bg: #e9f4ef;
+  --ns-g-line: #aacdbf;
+  --ns-fill: #0c8a66;
+  --ns-gray: #5b6472;
+  --ns-gray-bg: #f3f4f6;
+  --ns-gray-line: #d5dae1;
+  --ns-yellow: #755a1b;
+  --ns-yellow-bg: #fff8e1;
+  --ns-yellow-line: #e3d4a5;
+  --ns-pause: #e7eaef;
+  --ns-pause-line: #c3cbd5;
+  --ns-red: #963e4b;
+  box-sizing: border-box;
+  font: 400 var(--flow-type-13, 13px) / 1.6 var(--flow-font-sans, system-ui, sans-serif);
+  color: var(--ns-text);
+}
+html:is([data-flow-style='dark'], [data-theme='dark']) :is(.nsfr-root, .nsfr-toolbar, .nsfr-toggle) {
+  --ns-tint: #272d36;
+  --ns-g: #b5dfce;
+  --ns-g-bg: #263c36;
+  --ns-g-line: #49675d;
+  --ns-fill: #42c79a;
+  --ns-gray: #c4cbd4;
+  --ns-gray-bg: #333941;
+  --ns-gray-line: #59636f;
+  --ns-yellow: #e9cf8e;
+  --ns-yellow-bg: #413b2a;
+  --ns-yellow-line: #756646;
+  --ns-pause: #414a56;
+  --ns-pause-line: #6c7785;
+  --ns-red: #efb0bc;
+  --ns-surface: var(--flow-surface, #22272e);
+  --ns-line: var(--flow-line, #444c56);
+  --ns-soft: var(--flow-soft, #313842);
+  --ns-muted: var(--flow-muted, #8b99a8);
+  --ns-secondary: var(--flow-secondary, #9fb0c2);
+  --ns-text: var(--flow-text, #adbac7);
+}
+.nsfr-root * {
+  box-sizing: border-box;
+}
+.nsfr-root [hidden],
+.nsfr-root:has(> .nsfr-drawer[hidden]) {
+  display: none !important;
+}
+.nsfr-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 16px 0;
+}
+#nsk-frame .nsfr-toggle,
+#nsk-frame .nsfr-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid var(--ns-border, var(--ns-line));
+  border-radius: 6px;
+  box-shadow: none;
+  background: var(--ns-bg, var(--ns-surface));
+  color: var(--ns-ink, var(--ns-secondary));
+  font: 500 var(--flow-type-12, 12px) / 1.5 var(--flow-font-sans, system-ui, sans-serif);
+}
+#nsk-frame .nsfr-toggle::before,
+#nsk-frame .nsfr-button::before {
+  display: none !important;
+}
+#nsk-frame .nsfr-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#nsk-frame .nsfr-button:enabled:hover,
+#nsk-frame .nsfr-toggle:hover {
+  border-color: var(--ns-ink, var(--ns-gray-line));
+  background: var(--ns-hover, var(--ns-soft));
+}
+#nsk-frame .nsfr-toggle {
+  --ns-bg: var(--ns-yellow-bg);
+  --ns-ink: var(--ns-yellow);
+  --ns-border: var(--ns-yellow-line);
+  gap: 8px;
+  flex: 0 0 140px;
+  width: 140px;
+  min-width: 140px;
+  max-width: 140px;
+  padding: 0 6px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.nsfr-green {
+  --ns-bg: var(--ns-g-bg);
+  --ns-ink: var(--ns-g);
+  --ns-border: var(--ns-g-line);
+}
+.nsfr-green,
+.nsfr-toggle {
+  --ns-hover: color-mix(in srgb, var(--ns-ink) 7%, var(--ns-bg));
+}
+.nsfr-gray {
+  --ns-bg: var(--ns-gray-bg);
+  --ns-ink: var(--ns-gray);
+  --ns-border: var(--ns-gray-line);
+  --ns-hover: var(--ns-pause);
+}
+.nsfr-pause {
+  --ns-bg: var(--ns-pause);
+  --ns-ink: var(--ns-gray);
+  --ns-border: var(--ns-pause-line);
+  --ns-hover: color-mix(in srgb, var(--ns-pause) 90%, var(--ns-gray));
+}
+.nsfr-quiet {
+  --ns-bg: transparent;
+  --ns-border: transparent;
+}
+#nsk-frame .nsfr-quiet:hover {
+  border-color: transparent;
+}
+#nsk-frame .nsfr-button svg,
+#nsk-frame .nsfr-toggle svg {
+  display: block;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 13.5px;
+  height: 13.5px;
+}
+#nsk-frame .nsfr-toggle > svg,
+#nsk-frame .nsfr-more > svg {
+  width: 10px;
+  height: 10px;
+  stroke-width: 3;
+  transform-origin: center;
+}
+#nsk-frame :is(.nsfr-toggle, .nsfr-more)[aria-expanded='true'] > svg {
+  transform: rotate(180deg);
+}
+.nsfr-leading {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  margin-right: 4px;
+}
+.nsfr-leading:empty:not(.has-dot) {
+  display: none;
+}
+.nsfr-leading.has-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  position: relative;
+}
+.nsfr-leading.is-running::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  animation: nsfr-pulse 1.8s ease-out infinite;
+}
+@keyframes nsfr-pulse {
+  from {
+    transform: scale(0.85);
+    opacity: 0.65;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+.nsfr-with-flow > .nsfr-toggle {
+  margin-left: auto;
+}
+.nsfr-with-flow > .flow-pma-actions {
+  margin-left: 0 !important;
+}
+.nsfr-root {
+  padding: 0 16px;
+}
+.nsfr-with-flow > .nsfr-root {
+  flex: 0 0 100%;
+  width: 100%;
+  padding: 0;
+  min-width: 0;
+}
+.nsfr-drawer {
+  padding: 16px 18px;
+  margin: 12px 0 14px;
+  background: var(--ns-tint);
+  border: 1px solid var(--ns-line);
+  border-radius: 8px;
+}
+.nsfr-with-flow .nsfr-drawer {
+  margin: 4px 0 8px;
+}
+.nsfr-head,
+.nsfr-titles,
+.nsfr-actions,
+.nsfr-stats,
+.nsfr-counts,
+.nsfr-setup,
+.nsfr-uids,
+.nsfr-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.nsfr-head,
+.nsfr-stats {
+  justify-content: space-between;
+}
+.nsfr-titles {
+  gap: 10px;
+}
+.nsfr-title {
+  font-size: var(--flow-type-14, 14px);
+  font-weight: 600;
+}
+.nsfr-pill {
+  font-size: var(--flow-type-12, 12px);
+  font-weight: 500;
+  line-height: 22px;
+  padding: 0 8px;
+  border-radius: 5px;
+  background: var(--ns-gray-bg);
+  color: var(--ns-gray);
+}
+.nsfr-actions {
+  position: relative;
+  gap: 8px;
+}
+#nsk-frame .nsfr-more {
+  padding: 0 6px;
+}
+.nsfr-menu {
+  position: absolute;
+  z-index: 12;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 134px;
+  padding: 4px;
+  border: 1px solid var(--ns-line);
+  border-radius: 8px;
+  background: var(--ns-surface);
+  box-shadow: 0 12px 40px -8px #0003, 0 4px 12px -2px #0001;
+}
+#nsk-frame .nsfr-menu .nsfr-button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0 10px;
+}
+#nsk-frame .nsfr-menu .nsfr-danger {
+  color: var(--ns-red);
+  border-top: 1px solid var(--ns-divider);
+}
+.nsfr-progress,
+.nsfr-setup {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ns-divider);
+}
+.nsfr-progress {
+  container: nsfr / inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.nsfr-range,
+.nsfr-muted,
+.nsfr-field,
+.nsfr-stat {
+  color: var(--ns-muted);
+  font-size: var(--flow-type-12, 12px);
+}
+.nsfr-range {
+  margin-bottom: 5px;
+}
+.nsfr-progress-caption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+}
+.nsfr-slot {
+  display: inline-grid;
+  text-align: right;
+  vertical-align: baseline;
+}
+.nsfr-slot:before {
+  content: attr(data-reserve);
+  visibility: hidden;
+}
+.nsfr-slot > span,
+.nsfr-slot:before {
+  grid-area: 1/1;
+}
+.nsfr-eta:before {
+  content: '·';
+  margin-right: 8px;
+}
+.nsfr-pct {
+  min-width: 6ch;
+  margin-left: auto;
+  text-align: right;
+  font-weight: 600;
+}
+.nsfr-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--ns-line);
+  margin: 8px 0 12px;
+}
+.nsfr-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--ns-fill);
+  transition: width 0.25s ease, background 0.2s ease;
+}
+.nsfr-drawer[data-tone='paused'] .nsfr-fill {
+  background: var(--ns-muted);
+}
+.nsfr-drawer[data-tone='amber'] .nsfr-fill {
+  background: #c58432;
+}
+.nsfr-stats {
+  padding: 8px 10px;
+  border: 1px solid var(--ns-divider);
+  background: var(--ns-surface);
+  border-radius: 6px;
+}
+.nsfr-counts {
+  gap: 0;
+}
+.nsfr-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 2px 12px;
+}
+.nsfr-stat:first-child {
+  padding-left: 0;
+}
+.nsfr-stat + .nsfr-stat {
+  border-left: 1px solid var(--ns-divider);
+}
+.nsfr-stat strong {
+  color: var(--ns-text);
+  font-weight: 600;
+  font-size: var(--flow-type-14, 14px);
+}
+.nsfr-field {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  white-space: nowrap;
+  position: relative;
+}
+.nsfr-setup {
+  align-items: flex-end;
+  gap: 18px;
+  margin-top: 14px;
+}
+.nsfr-uids {
+  gap: 6px;
+  align-items: flex-end;
+  flex-wrap: nowrap;
+  color: var(--ns-muted);
+  min-width: 0;
+  max-width: 100%;
+}
+.nsfr-dash {
+  line-height: 34px;
+}
+.nsfr-uids .nsfr-field {
+  min-width: 0;
+}
+.nsfr-uids .nsfr-field:last-of-type > span:first-child {
+  position: absolute;
+  clip-path: inset(100%);
+}
+#nsk-frame .nsfr-field input {
+  appearance: none;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  width: 82px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--ns-line);
+  border-radius: 6px;
+  background: var(--ns-surface);
+  color: var(--ns-text);
+  font: inherit;
+  font-size: var(--flow-type-13, 13px);
+  font-variant-numeric: tabular-nums;
+}
+#nsk-frame .nsfr-uids .nsfr-field:last-of-type input {
+  width: 132px;
+  padding-right: 48px;
+}
+#nsk-frame .nsfr-uids .nsfr-field:last-of-type:has(.nsfr-auto[hidden]) input {
+  padding-right: 8px;
+}
+#nsk-frame .nsfr-refresh {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  flex: none;
+}
+.nsfr-auto,
+.nsfr-setup .nsfr-unit {
+  position: absolute;
+  right: 6px;
+  bottom: 7px;
+  line-height: 20px;
+  pointer-events: none;
+}
+.nsfr-auto {
+  background: var(--ns-soft);
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: var(--flow-type-11, 11px);
+}
+#nsk-frame .nsfr-setup .nsfr-interval input {
+  width: 112px;
+  padding-right: 46px;
+}
+.nsfr-muted {
+  margin-left: auto;
+  padding-bottom: 7px;
+}
+.nsfr-stats .nsfr-interval {
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  color: var(--ns-secondary);
+}
+#nsk-frame .nsfr-stats .nsfr-field input {
+  width: 48px;
+  height: 28px;
+  padding: 0 4px;
+  text-align: center;
+  font-size: var(--flow-type-12, 12px);
+}
+#nsk-frame .nsfr-field input:disabled {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--ns-secondary) 42%, var(--ns-line));
+  background: var(--ns-soft);
+  color: var(--ns-secondary);
+  -webkit-text-fill-color: currentColor;
+  cursor: not-allowed;
+}
+#nsk-frame .nsfr-field input:is(:focus, :focus-visible) {
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-color: var(--flow-control-focus-border, #9fa8b3);
+}
+.nsfr-status,
+.nsfr-error {
+  font-size: var(--flow-type-12, 12px);
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  background: var(--ns-soft);
+  color: var(--ns-secondary);
+}
+.nsfr-status:empty,
+.nsfr-error:empty {
+  display: none;
+}
+.nsfr-drawer[data-tone='running'] :is(.nsfr-status, .nsfr-pill) {
+  background: var(--ns-g-bg);
+  color: var(--ns-g);
+}
+.nsfr-drawer[data-tone='amber'] :is(.nsfr-status, .nsfr-pill) {
+  background: var(--ns-yellow-bg);
+  color: var(--ns-yellow);
+}
+.nsfr-error {
+  color: var(--ns-red);
+}
+@container nsfr (max-width:480px) {
+  .nsfr-progress-caption {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .nsfr-eta {
+    grid-area: 2/1/3/3;
+  }
+  .nsfr-eta:before {
+    display: none;
+  }
+  .nsfr-stat {
+    padding: 2px 6px;
+  }
+  .nsfr-stats {
+    gap: 6px;
+  }
+}
+@media (max-width: 600px) {
+  .nsfr-head {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .nsfr-actions,
+  .nsfr-setup {
+    gap: 6px;
+  }
+  .nsfr-drawer {
+    padding: 12px;
+  }
+  .nsfr-muted {
+    width: 100%;
+    margin-left: 0;
+  }
+  .nsfr-with-flow > .nsfr-toggle {
+    margin-left: 0;
+    margin-right: auto;
+  }
+  .nsfr-uids {
+    gap: 4px;
+  }
+}
+@media (max-width: 445px) {
+  .nsfr-actions:has(.nsfr-retry:not([hidden])) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #nsk-frame .nsfr-actions > .nsfr-button {
+    padding: 0 6px;
+  }
+  #nsk-frame .nsfr-more {
+    width: 100%;
+  }
+}
+@media (max-width: 430px) {
+  #nsk-frame .nsfr-toggle {
+    width: 132px;
+    min-width: 132px;
+    max-width: 132px;
+    flex-basis: 132px;
+    padding: 0 4px;
+    gap: 5px;
+  }
+  #nsk-frame .nsfr-toggle:has(.nsfr-leading:empty:not(.has-dot)) {
+    gap: 8px;
+  }
+  .nsfr-leading.has-dot {
+    width: 4px;
+    height: 4px;
+  }
+  #nsk-frame .nsfr-toggle,
+  #nsk-frame .nsfr-button {
+    min-height: 38px;
+  }
+}
+@media (pointer: coarse) {
+  #nsk-frame .nsfr-toggle,
+  #nsk-frame .nsfr-button {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nsfr-leading.is-running::after {
+    animation: none;
+    display: none;
+  }
+  .nsfr-fill {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  #nsk-frame .nsfr-field input:focus {
+    border-color: Highlight;
+    outline: 1px solid Highlight !important;
+  }
+  .nsfr-fill {
+    background: Highlight !important;
+    forced-color-adjust: none;
+  }
+}
+
+#nsk-frame .nsfr-root .nsfr-failures {
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--ns-divider);
+  font: inherit;
+  font-size: var(--flow-type-12, 12px);
+  color: var(--ns-secondary);
+  cursor: pointer;
+}
+.nsfr-failures strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nsfr-failures:is(:hover, :focus-visible) strong {
+  color: var(--ns-g);
+}
+.nsfr-root .nsfr-details {
+  margin: auto;
+  width: min(420px, calc(100vw - 32px));
+  max-height: 85vh;
+  overflow: auto;
+  padding: 18px 20px;
+  color: var(--ns-text);
+  background: var(--ns-surface);
+  border: 1px solid var(--ns-line);
+  border-radius: 10px;
+  font: inherit;
+  text-align: left;
+}
+.nsfr-details::backdrop {
+  background: rgb(15 23 42 / 0.32);
+}
+.nsfr-details .nsfr-rows {
+  max-height: 50vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.nsfr-details .nsfr-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 4em;
+  gap: 10px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--ns-line);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.nsfr-details > .nsfr-columns {
+  color: var(--ns-muted);
+  font-size: var(--flow-type-12, 12px);
+  margin-top: 8px;
+}
+.nsfr-columns > :last-child {
+  text-align: right;
+}
+#nsk-frame .nsfr-root .nsfr-details .nsfr-button {
+  display: flex;
+  margin: 16px 0 0 auto;
+}
+
+.nsfr-details .nsfr-time-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--ns-line);
+  font-variant-numeric: tabular-nums;
+}
+.nsfr-time-row > :first-child {
+  flex: none;
+  color: var(--ns-muted);
+}
+.nsfr-time-row > :last-child {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.nsfr-details .nsfr-history-item {
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ns-line);
+  padding: 0;
+}
+.nsfr-details .nsfr-history-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12px;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 10px 4px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.nsfr-history-row::-webkit-details-marker {
+  display: none;
+}
+.nsfr-history-row > span {
+  grid-column: 1;
+}
+.nsfr-history-row > span + span {
+  color: var(--ns-muted);
+}
+.nsfr-history-row::after {
+  content: '';
+  grid-area: 1/2/3/3;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+.nsfr-history-item[open] > .nsfr-history-row::after {
+  transform: rotate(45deg);
+}
+.nsfr-history-row:focus-visible {
+  outline: 2px solid var(--ns-muted);
+  outline-offset: -2px;
+  border-radius: 5px;
+}
+.nsfr-details .nsfr-history-info {
+  padding: 0 4px 4px 14px;
+}
+.nsfr-details .nsfr-history-info .nsfr-time-row:last-child {
+  border-bottom: 0;
+}
+.nsfr-details .nsfr-history-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#nsk-frame .nsfr-root .nsfr-details .nsfr-history-actions .nsfr-button {
+  margin: 0;
+}
+.nsfr-details .nsfr-columns[hidden] {
+  display: none;
+}
