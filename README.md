@@ -1,6 +1,6 @@
 # NodeSeek Flow - 历史私信找回
 
-**[在 Greasy Fork 安装](https://greasyfork.org/zh-CN/scripts/610795)** · [直接安装脚本](https://update.greasyfork.org/scripts/610795/NodeSeek%20%E7%A7%81%E4%BF%A1%E6%89%BE%E5%9B%9E.user.js)
+**[在 Greasy Fork 安装](https://greasyfork.org/zh-CN/scripts/610795)** · [直接安装脚本](https://update.greasyfork.org/scripts/610795/NodeSeek%20Flow%20-%20%E5%8E%86%E5%8F%B2%E7%A7%81%E4%BF%A1%E6%89%BE%E5%9B%9E.user.js)
 
 私信列表里找不到以前的联系人？用这款浏览器脚本按 UID 查找当前账号还能读取的历史会话，随时暂停、断点续查，最后下载一份聊天记录备份。
 
