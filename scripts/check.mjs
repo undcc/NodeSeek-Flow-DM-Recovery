@@ -9,10 +9,13 @@ assert(code === await bundle(), 'Rebuild the userscript from the current source 
 new Script(code);
 const header = code.split('// ==/UserScript==')[0];
 const values = key => Array.from(header.matchAll(new RegExp('^// +@' + key + ' +(.+)$', 'gm')), m => m[1]);
-// Keep the installation identity stable across localized display names.
-assert.deepEqual(values('name'), ['NodeSeek 私信找回']);
+// Greasy Fork uses the default name for the primary language.
+assert.deepEqual(values('name'), ['NodeSeek Flow - 历史私信找回']);
 for (const locale of ['zh-CN', 'zh-TW', 'zh-HK', 'zh', 'en']) {
-  assert.deepEqual(values('name:' + locale), ['NodeSeek Flow - 历史私信找回']);
+  assert.deepEqual(values('name:' + locale), values('name'));
+  const descriptions = values('description:' + locale);
+  assert.equal(descriptions.length, 1);
+  assert(descriptions[0].trim() && descriptions[0] !== values('name')[0]);
 }
 assert.deepEqual(values('namespace'), ['nodeseek-flow-private-recovery']);
 assert.deepEqual(values('match'), [
