@@ -1,6 +1,6 @@
 {
   "name": "nodeseek-dm-recovery",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "在浏览器中找回当前账号可读取的 NodeSeek 私信并下载归档",
   "license": "MIT",
   "private": true,

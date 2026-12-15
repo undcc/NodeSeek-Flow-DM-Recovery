@@ -561,10 +561,6 @@ export function recoveryUI(win, { engine, getAccount, onDownload = () => {} }) {
     'play'
   );
   action('pause', '暂停', 'nsfr-pause', () => engine.pause(), 'pause');
-  action('import', '选择导入', 'nsfr-green', () => {
-    mount();
-    importTarget?.click();
-  });
   action(
     'download',
     '下载已有',
@@ -762,7 +758,6 @@ export function recoveryUI(win, { engine, getAccount, onDownload = () => {} }) {
       finish: !active && !ready && !complete,
       download: !active && !ready,
       failures: !active && !ready && (failed > 0 || !!t.unchecked?.length),
-      import: downloaded && !!importTarget && !active && !ready,
       new: !active && !ready,
       cancel: !!t && draft,
     };
@@ -808,7 +803,7 @@ export function recoveryUI(win, { engine, getAccount, onDownload = () => {} }) {
           : ''
         : downloaded
         ? importTarget
-          ? '已发起下载，请选择导入'
+          ? '点击上方「导入」，选择刚下载的找回文件。'
           : '找回文件已下载'
         : complete
         ? '本轮找到 ' +

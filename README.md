@@ -1,6 +1,6 @@
-# NodeSeek 私信找回
+# NodeSeek Flow - 历史私信找回
 
-**[在 Greasy Fork 安装](https://greasyfork.org/zh-CN/scripts/610795-nodeseek-%E7%A7%81%E4%BF%A1%E6%89%BE%E5%9B%9E)** · [直接安装脚本](https://update.greasyfork.org/scripts/610795/NodeSeek%20%E7%A7%81%E4%BF%A1%E6%89%BE%E5%9B%9E.user.js)
+**[在 Greasy Fork 安装](https://greasyfork.org/zh-CN/scripts/610795)** · [直接安装脚本](https://update.greasyfork.org/scripts/610795/NodeSeek%20%E7%A7%81%E4%BF%A1%E6%89%BE%E5%9B%9E.user.js)
 
 私信列表里找不到以前的联系人？用这款浏览器脚本按 UID 查找当前账号还能读取的历史会话，随时暂停、断点续查，最后下载一份聊天记录备份。
 
@@ -14,7 +14,7 @@
 
 ## 安装与使用
 
-1. 在浏览器中启用 Tampermonkey，允许它运行用户脚本。打开 [Greasy Fork 脚本页](https://greasyfork.org/zh-CN/scripts/610795-nodeseek-%E7%A7%81%E4%BF%A1%E6%89%BE%E5%9B%9E)，点击「安装此脚本」并确认安装。
+1. 在浏览器中启用 Tampermonkey，允许它运行用户脚本。打开 [Greasy Fork 脚本页](https://greasyfork.org/zh-CN/scripts/610795)，点击「安装此脚本」并确认安装。
 2. 登录 NodeSeek，打开[通知页](https://www.nodeseek.com/notification)，切到「私信」，点击「一键找回私信」展开面板。
 3. **只找一位联系人**，把起始和结束 UID 都填成对方的 UID。**查找多位联系人**，填写要检查的范围。起点默认为 1，终点参考首页新用户信息，可以手动修改。
 4. 点击「开始找回」。默认每 2 秒检查一个 UID。收起面板后仍能查看进度，后台标签页可能运行得更慢。
@@ -49,7 +49,7 @@
 
 ## 在 NodeSeek Flow 中查看和搜索
 
-使用支持私信归档的 NodeSeek Flow 版本，在同一站点登录同一账号。下载后点击「选择导入」，或打开 Flow 私信列表的「导入」，选择 JSON 文件或一次选全同一组分卷。核对预览后确认导入。
+使用支持私信归档的 NodeSeek Flow 版本，在同一站点登录同一账号。下载后打开 Flow 私信列表的「导入」，选择 JSON 文件或一次选全同一组分卷。核对预览后确认导入。
 
 两个工具分别保存数据，找回结果需要手动导入。换设备时可把备份带到新设备上导入，**任务断点仍保存在原浏览器中**。
 

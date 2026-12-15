@@ -32,6 +32,11 @@ export async function bundle() {
 
   return `// ==UserScript==
 // @name         NodeSeek 私信找回
+// @name:zh-CN NodeSeek Flow - 历史私信找回
+// @name:zh-TW NodeSeek Flow - 历史私信找回
+// @name:zh-HK NodeSeek Flow - 历史私信找回
+// @name:zh NodeSeek Flow - 历史私信找回
+// @name:en NodeSeek Flow - 历史私信找回
 // @namespace    nodeseek-flow-private-recovery
 // @version      ${version}
 // @description  一键找回 NodeSeek 历史私信，支持暂停、断点续查、进度显示和导出备份。建议搭配 NodeSeek Flow 使用，实现历史会话查看、私信正文搜索及聊天记录迁移。
